@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A320neo MCDU教室</title>
+<meta name="claude:search" content="エアバスA320neoのMCDU（飛行計画の入力装置）を、画面の中の動く実物風パネルで練習する中高生向けの学習アプリ。飛行計画書を見ながら行き先・便名・巡航高度・出発経路・航空路・到着経路を入力すると、航法画面に経路の線が現れる。見本の自動再生、次のキーが光るガイドつき練習、採点つきの自力チャレンジがある。重さと燃料、離陸速度V1・VR・V2、予備の計画、無線標識の入力まで扱い、燃料の内わけや離陸・進入の流れは図で出る。巡航中に行う到着の準備（気圧、風、決心高度、着陸速度）の練習もある。フライトシミュレーターのFMS練習に近い内容。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/b612mono.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10161b);--ink:light-dark(#13202a,#e7edf2);--mute:light-dark(#51616d,#a3b1bc);--line:light-dark(#d9e0e5,#2c3841);--deck:light-dark(#4f6676,#22303a);--deck2:light-dark(#3f5361,#1a252d);--paper:light-dark(#fdfdfb,#e9ebe8);--pink:#16242e;--amber:#ffb02e;--link:light-dark(#0b5cad,#7cc0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.25;margin:0}
+button,select{font:inherit;color:inherit}button{cursor:pointer}
+.in{max-width:1320px;margin:0 auto;padding-inline:max(2vw,12px)}
+.scroll{overflow-x:auto}
+:focus-visible{outline:3px solid #7cc8ff;outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-mode="demo" data-tab="mcdu">
+
+<style>
+.deck{background:var(--deck);color:#fff;padding-block:18px 22px}
+.top{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:end;justify-content:space-between}
+h1{font:700 clamp(26px,3.4vw,38px)/1.15 B612,"Noto Sans JP",sans-serif}
+.modes{display:flex;gap:4px;background:var(--deck2);border-radius:10px;padding:4px}
+.modes button{border:0;background:none;color:#dbe6ee;min-height:44px;padding:6px 16px;border-radius:7px;font-size:15px}
+.modes [aria-pressed=true]{background:#fff;color:#13202a;font-weight:700}
+.chs{display:flex;gap:6px;margin-top:14px;padding-bottom:4px}
+.chs button{flex:none;min-height:44px;padding:6px 14px;border-radius:7px;border:1px solid #ffffff59;background:none;color:#fff;font-size:14px}
+.chs [aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#1c1503;font-weight:700}
+@media(min-width:700px){.chs{flex-wrap:wrap;gap:5px}.chs button{padding:6px 8px;font-size:13px}}
+.chs .ok::after{content:"✓";font-size:13px;margin-left:5px;color:#b9f5cb;font-weight:700}
+.chs [aria-pressed=true].ok::after{color:#1c1503}
+</style>
+<div class="deck">
+<header class="in top">
+<h1>A320neo MCDU教室</h1>
+<div class="modes" role="group" aria-label="学び方">
+<button data-m="demo" aria-pressed="true">見本を見る</button><button data-m="guide" aria-pressed="false">ガイドつき練習</button><button data-m="self" aria-pressed="false">自力チャレンジ</button>
+</div>
+</header>
+<div class="in"><div class="chs scroll" id="chs" role="group" aria-label="章"></div></div>
+
+<style>
+.strip{background:var(--paper);color:var(--pink);border-radius:10px;margin-top:12px;padding:14px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:center}
+.strip .no{font-size:14px;color:#4d5f6c;margin:0}
+.strip h2{font-size:20px;margin-top:2px}
+.strip p{margin:4px 0 0}.strip .d{font-size:17px}
+.strip details{grid-column:1/-1;font-size:15px;color:#33444f;border-top:1px solid #cfd7dc;padding-top:6px}
+.strip summary{cursor:pointer;font-weight:700;min-height:28px}.strip details p{max-width:62em}
+.strip .say{grid-column:1/-1;margin:0;font-size:15px;background:#fff1cf;color:#4a3300;border-radius:6px;padding:6px 12px}.strip .say:empty{display:none}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.ctl button,.ctl select{min-height:44px;padding:6px 14px;border-radius:8px;border:1px solid #8a9aa5;background:#fff;color:#13202a;font-size:15px}
+.ctl .go{background:#14384f;color:#fff;border-color:#14384f;font-weight:700}
+kbd{display:inline-block;font:14px/1.5 "B612 Mono",monospace;background:#26333c;color:#fff;border-radius:5px;padding:0 7px;margin:0 2px;white-space:nowrap}
+.term{border:0;background:none;padding:0;color:#0b5cad;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+main .term{color:var(--link)}
+@media(min-width:1100px){.strip{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) auto;min-height:124px}.strip details{grid-column:2;grid-row:1;border-top:0;border-left:1px solid #cfd7dc;padding:0 0 0 22px}.strip summary{display:none}.strip details p{margin:0}.strip .ctl{grid-column:3;max-width:350px}}
+.res{grid-column:1/-1;border-top:1px solid #cfd7dc;padding-top:10px}
+.res ul{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:6px 18px}
+.res li{display:grid;grid-template-columns:26px minmax(0,1fr);font-size:14px;line-height:1.5}
+.res li b{font-size:17px;line-height:1.3}.res .x b{color:#b3261e}.res .o b{color:#14703a}
+.res code{font:13px "B612 Mono",monospace;overflow-wrap:anywhere}
+</style>
+<div class="in"><section class="strip" id="strip" aria-label="いまの手順"></section></div>
+
+<style>
+.cols{display:grid;gap:18px;margin-top:14px;align-items:start;grid-template-columns:minmax(250px,300px) clamp(370px,calc((100dvh - 275px)/1.6),460px) minmax(300px,480px);justify-content:center}
+.plan{background:var(--paper);color:var(--pink);border-radius:3px;padding:16px 18px 14px;box-shadow:0 2px 0 #0003}
+.plan h2{font-size:18px;border-bottom:3px solid var(--pink);padding-bottom:6px;display:flex;justify-content:space-between;align-items:baseline}
+.plan h2 span{font:400 14px "B612 Mono",monospace}
+.plan .pgs{background:#dfe5e8;margin:10px 0 2px}.plan .pgs button{color:#33444f;min-height:40px}.plan .pgs [aria-pressed=true]{background:var(--pink);color:#fff;font-weight:700}
+.plan h3{font-size:14px;margin:12px 0 2px;color:#4d5f6c}
+.plan dl{margin:0}
+.plan dl>div{display:grid;grid-template-columns:6em minmax(0,1fr) 1em;gap:8px;padding:4px 4px;border-bottom:1px solid #cbd3d7;align-items:baseline;margin-inline:-4px}
+.plan dt{font-size:14px;color:#33444f}.plan dd{margin:0;font:15.5px/1.4 "B612 Mono","Noto Sans JP",monospace;overflow-wrap:anywhere}
+.plan dd small{display:block;font:13px/1.4 "Noto Sans JP",sans-serif;color:#4d5f6c}
+.plan i{font-style:normal;color:#14703a;font-weight:700;font-size:15px}
+.plan .now{background:#ffe3a3;border-radius:3px}
+.plan .foot{font-size:13px;line-height:1.5;margin:10px 0 0;color:#4d5f6c}
+@media(min-width:700px) and (max-width:1099px){.cols{grid-template-columns:minmax(340px,460px) minmax(260px,1fr)}.mcduw{grid-row:1/3;position:sticky;top:8px}.ndw{grid-column:2;grid-row:1}.plan{grid-column:2;grid-row:2;padding-inline:14px}}
+</style>
+<div class="mini" id="mini"></div>
+<div class="in cols">
+<section class="plan" id="plan" aria-label="飛行計画書"></section>
+
+<style>
+.mcduw{container-type:inline-size;width:100%}
+.mcdu{background:linear-gradient(#5b6f7c,#4a5c68);border-radius:3.4cqw;padding:2.6cqw;border:1px solid #2b3842;box-shadow:inset 0 2px 0 #ffffff2b,0 .8cqw 0 #26323a}
+.scr{display:grid;grid-template-columns:8.6cqw minmax(0,1fr) 8.6cqw;gap:1.4cqw;position:relative}
+.lk{position:relative}
+.lk button{position:absolute;left:0;width:100%;height:7cqw;transform:translateY(-50%);top:calc(var(--t)*1%)}
+.glass{background:#04060a;border:1.1cqw solid #171d22;border-radius:2cqw}
+.glass svg{display:block;width:100%;height:auto;font-family:"B612 Mono",monospace}
+.k{border:1px solid #10151a;border-radius:1.2cqw;background:linear-gradient(#39434b,#262e35);color:#fff;font:3.4cqw/1.12 B612,sans-serif;padding:0;box-shadow:0 .5cqw 0 #12171b;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.k:active,.k.hit{background:#77858f;box-shadow:none;translate:0 .4cqw}
+.k.next{outline:.9cqw solid var(--amber);outline-offset:.3cqw;z-index:2;animation:gl 1.2s ease-in-out infinite}
+@keyframes gl{50%{outline-color:#ffb02e55}}
+.pk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) 7.4cqw;gap:1.3cqw;margin-top:2.6cqw}
+.pk .k{min-height:9.6cqw}.pk .br{font-size:3cqw;border-radius:50%;min-height:0;align-self:center;aspect-ratio:1}
+.kb{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr);gap:3cqw;margin-top:2.6cqw}
+.kl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.3cqw;grid-auto-rows:1fr}
+.kl .k{grid-column:span 2;min-height:8.6cqw}.kl .w3{grid-column:span 3}.kl .w6{grid-column:span 4}.kl .n{border-radius:4cqw;font-size:5cqw}
+.kr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.3cqw;grid-auto-rows:1fr}
+.kr .k{font-size:5cqw}.kr .s{font-size:3.3cqw}
+.arw{font-size:5.4cqw}
+.shake{animation:sh .3s}@keyframes sh{25%{translate:-5px 0}75%{translate:5px 0}}
+.warn{font-size:13px;line-height:1.5;margin:10px 2px 0;color:#eef4f8}
+</style>
+<section class="mcduw" id="mcduw" aria-label="MCDU">
+<div class="mcdu" id="mcdu">
+<div class="scr"><div class="lk" id="lkL"></div><div class="glass"><svg id="scr" viewBox="0 0 424 350" aria-hidden="true"></svg></div><div class="lk" id="lkR"></div></div>
+<div class="pk" id="pk"></div>
+<div class="kb"><div class="kl" id="kl"></div><div class="kr" id="kr"></div></div>
+</div>
+<p class="warn">学習用です。実際の運航や訓練には使えません。パソコンでは、キーボードの文字・数字・Backspaceでも入力できます。</p>
+<div class="sr" id="srs" role="status"></div>
+</section>
+
+<style>
+.ndw{width:100%;max-width:520px}
+.vw,.pgs{display:flex;gap:4px;border-radius:9px;padding:3px}.vw{background:var(--deck2);margin-bottom:8px}.vw button,.pgs button{flex:1;min-height:44px;border:0;border-radius:7px;background:none;font-size:14px;padding:0 6px}.vw button{color:#dbe6ee}.vw [aria-pressed=true]{background:#fff;color:#13202a;font-weight:700}
+.ndw:not([data-v=nd]) .rng,.ndw:not([data-v=nd]) .aid,.ndw:not([data-v=nd]) .nn{display:none}
+.ndb{background:#171d22;border-radius:12px;padding:10px;border:1px solid #2b3842}
+#nd{display:block;width:100%;height:auto;border-radius:6px;font-family:B612,"Noto Sans JP",sans-serif}
+.rng{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:10px}
+.rng button{min-height:44px;border-radius:7px;border:1px solid #55636e;background:#2b343b;color:#fff;font-size:14px;padding:0}
+.rng [aria-pressed=true]{background:#4fd8ff;color:#06222d;border-color:#4fd8ff;font-weight:700}
+.aid{display:flex;gap:8px;align-items:center;min-height:44px;font-size:14px;color:#fff;cursor:pointer}.aid input{width:20px;height:20px;accent-color:#4fd8ff}
+.nn{font-size:13px;line-height:1.5;margin:0;color:#e3edf3}
+.grow{stroke-dasharray:1;animation:gr 1.4s ease-out}@keyframes gr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+</style>
+<section class="ndw" id="ndw" aria-label="航法画面">
+<div class="vw" id="vw" role="group" aria-label="表示する図"></div>
+<div class="ndb"><svg id="nd" viewBox="0 0 400 400" role="img" aria-label="航法画面。入力した経路が線で表示される"></svg>
+<div class="rng" id="rng" role="group" aria-label="航法画面の縮尺（海里）"></div></div>
+<label class="aid"><input type="checkbox" id="aid" checked>海岸線と「切れ目」の印を重ねる（実機にはない補助）</label>
+<p class="nn">数字（海里）の縮尺を選ぶと、MCDUの上から2行目の地点が中心になります。F-PLNを↑↓で送ると、地図も一緒に動きます。</p>
+</section>
+</div>
+
+<style>
+.tabs,.mini{display:none}
+@media(max-width:699px){
+.deck{padding-block:12px 0}.top{gap:8px}h1{font-size:24px}.modes{width:100%}.modes button{flex:1;padding:6px 4px;font-size:14px}
+.chs{margin-top:8px}.strip{grid-template-columns:minmax(0,1fr);padding:8px 12px;margin-top:8px;gap:6px}.strip h2{font-size:18px;margin:0}.strip .no{font-size:13px}.strip .d,.strip .ctl .go,.strip .say{display:none}.strip.end .d{display:block}.ctl{justify-content:flex-start}.ctl button,.ctl select{padding:6px 10px;font-size:14px}.ctl:not(:has(:not(.go))){display:none}
+.mini{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;position:sticky;top:0;z-index:4;background:#14384f;color:#fff;padding:7px 12px;margin-top:8px;min-height:56px;font-size:15px;line-height:1.5}.mini.bad{background:#fff1cf;color:#4a3300}.mini kbd{background:#fff;color:#13202a}.mini.bad kbd{background:#26333c;color:#fff}.mini button.go{min-height:44px;border:0;border-radius:8px;padding:6px 12px;background:var(--amber);color:#1c1503;font-weight:700;font-size:14px}
+[data-tab=mcdu] .cols{padding-inline:6px}
+.cols{grid-template-columns:minmax(0,1fr);margin-top:10px;padding-bottom:12px}.cols>section{display:none;margin-inline:auto}
+[data-tab=plan] #plan,[data-tab=mcdu] #mcduw,[data-tab=nd] #ndw{display:block}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;position:sticky;bottom:0;z-index:5;background:var(--deck2);padding:6px 12px calc(6px + env(safe-area-inset-bottom))}
+.tabs button{min-height:46px;border:1px solid #ffffff40;border-radius:8px;background:none;color:#fff;font-size:14px;position:relative}.tabs [aria-pressed=true]{background:#fff;color:#13202a;font-weight:700}
+.tabs .dot::after{content:"";position:absolute;top:6px;right:8px;width:10px;height:10px;border-radius:50%;background:var(--amber)}
+}
+</style>
+<nav class="tabs" aria-label="表示する画面"><button data-t="plan">計画書</button><button data-t="mcdu">MCDU</button><button data-t="nd">航法画面</button></nav>
+</div>
+
+<main>
+<style>
+main section{padding-block:clamp(32px,5vw,60px)}main h2{font-size:clamp(24px,3vw,32px)}main .lead{max-width:44em;margin:10px 0 0}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:2px 36px;margin-top:22px;background:#04060a;border-radius:10px;padding:10px 18px;color:#e8edf2}
+.cg div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:10px 0;align-items:baseline}
+.cg b{font:400 17px "B612 Mono",monospace}.cg span{font-size:15px;line-height:1.55}
+.terms{border-top:1px solid var(--line)}
+.tl{columns:2;column-gap:48px;margin:20px 0 0}.tl>div{break-inside:avoid;padding:10px 0;border-bottom:1px solid var(--line)}.tl dt{font-weight:700}.tl dt span{display:block;font:400 13px B612,sans-serif;color:var(--mute)}.tl dd{margin:4px 0 0;font-size:15px}
+@media(max-width:800px){.tl{columns:1}}
+.about{background:light-dark(#eaf0f3,#17212a)}.ag{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px 48px;margin-top:20px}.ag h3{font-size:18px}.ag ul{margin:8px 0 0;padding-left:1.2em}.ag li{margin:6px 0}.ag a{color:var(--link)}
+dialog{border:0;border-radius:12px;max-width:min(460px,calc(100vw - 32px));padding:22px 24px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0b141bb0}dialog h2{font-size:22px}dialog .e{font:14px B612,sans-serif;color:var(--mute);margin:4px 0 10px}dialog p{margin:0 0 14px}dialog a,.tl a{color:var(--link)}.tl a{font-size:14px;white-space:nowrap}dialog button{min-height:44px;padding:6px 20px;border-radius:8px;border:1px solid var(--line);background:none}
+</style>
+<section><div class="in">
+<h2>MCDUの文字の色の意味</h2>
+<p class="lead">色を見るだけで、入力が必要な欄、変えられる値、確定ずみの値、仮の計画を見分けられます。</p>
+<div class="cg">
+<div><b style="color:#ffa02e">□□□□</b><span>オレンジの箱：必ず入力する欄。INSERTとERASEのような大事な操作にも使う</span></div>
+<div><b style="color:#4fd8ff">RJBB/RJCC</b><span>青：自分で入れた値や、選べる・変えられるもの</span></div>
+<div><b style="color:#2fe36b">GUJYO</b><span>緑：確定して、いま有効なデータ</span></div>
+<div><b style="color:#ffe94a">NANKO3</b><span>黄：仮の計画（TMPY）。確定するまで、飛行機はこの計画では飛ばない</span></div>
+<div><b style="color:#ff7bff">+13000</b><span>ピンク：高度などの制約。+は以上、-は以下</span></div>
+<div><b>----</b><span>白：見出しや案内、次に向かう地点。横線は、まだ値がないという意味</span></div>
+</div>
+</div></section>
+
+<section class="terms"><div class="in"><h2>用語</h2><dl class="tl" id="tl"></dl></div></section>
+
+<section class="about"><div class="in"><h2>実機とのちがいと、参考にした資料</h2>
+<div class="ag">
+<div><h3>簡単にしているところ</h3><ul>
+<li>空港・出発経路・到着経路・進入方式の地点は、2026年3月初めの時点の公示にもとづいています。計画書の日付（3月2日）に合わせた固定のデータで、最新の経路ではありません。</li>
+<li>NANKO3やKAORYAなどの略した名前は、このアプリで決めたものです。実機に入っているデータでは、書き方が違うことがあります。</li>
+<li>選べる滑走路や経路は、公示されているうちの一部だけです。新千歳の19Rは入れていません。</li>
+<li>航空路Y13は、おもな地点だけを表示しています。</li>
+<li>便名、重さ、燃料、離陸速度、FLEXの温度、新千歳の天気は、練習用の架空の値です。決心高度は公示の値です。</li>
+<li>燃料・時間・高度の予測と、F・S・O・VLSの速度は、教材用の簡単な式で計算しています。予測に上空の風は入れていません（着陸の速度VAPPには、地上の風が入ります）。</li>
+<li>V1/VR/V2 DISAGREEのような注意は、機体によって出ないものもあります。</li>
+<li>「重さと燃料」「離陸の図」「進入の図」は、実機にはない補助の図です。</li>
+<li>巡航・降下のPERFページは、見るだけです。上昇と、着陸をやめるときのページは入れていません。</li></ul></div>
+<div><h3>参考にした資料</h3><ul>
+<li>AIP Japan（国土交通省航空局の航空路誌）関西国際空港・新千歳空港の章。<a href="https://nagodede.github.io/aip/japan/documents/RJBB_full.pdf">関西</a>と<a href="https://nagodede.github.io/aip/japan/documents/RJCC_full.pdf">新千歳</a>の写し（第三者のサイトにあるもの）を参照しました</li>
+<li><a href="https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/mcdu/">FlyByWire A32NX ドキュメント</a>：MCDUの操作と表示（シミュレーター用の解説）</li>
+<li><a href="https://www.worldflight.com.au/files/Smiths_Thales_A_1_0_1_FM_Pilot_Guide.pdf">Smiths/Thales FM Pilot's Guide</a>：入力の形式、自動で合う周波数、切れ目があるときの予測の考え方（少し前の型の手引き）</li>
+<li><a href="https://flightplandatabase.com/plan/4924826">Flight Plan Database</a>：航空路Y13の途中の地点</li>
+<li>海岸線：Natural Earth。書体：B612（SIL Open Font License）</li></ul>
+<p>エアバス社や航空会社とは関係のない、個人が作った教材です。</p></div>
+</div></div></section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2><p class="e" id="de"></p><p id="dd"></p><p><a id="dl" href="#">もとの資料を読む（おもに英語）</a></p><form method="dialog"><button>閉じる</button></form></dialog>
+
+<script src="js/data.js"></script>
+<script src="js/coast.js"></script>
+<script src="js/fms.js"></script>
+<script src="js/lesson.js"></script>
+<script src="js/nd.js"></script>
+<script src="js/aid.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
