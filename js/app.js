@@ -183,5 +183,5 @@
     else if (inM && /^Arrow/.test(k)) m = { ArrowUp: 'UP', ArrowDown: 'DOWN', ArrowLeft: 'LEFT', ArrowRight: 'RIGHT' }[k];
     if (!m) return; e.preventDefault(); if (mode === 'demo') return; hit(m);
   });
-  setCh(0);
+  { const m = /^#c(\d+)$/.exec(location.hash), n = m ? +m[1] : 0; setCh(n >= 1 && n <= L.CH.length ? n - 1 : 0); }
 }
