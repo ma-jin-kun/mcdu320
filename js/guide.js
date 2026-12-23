@@ -30,7 +30,12 @@
     let h = G.SC.map((c, j) => `<g class="seg${j === i ? ' cur' : ''}" data-s="${j}"><rect x="${j * 90}" y="0" width="90" height="60" rx="6"/></g>`).join('');
     h += `<path d="M${PTS.map(p => p.join(' ')).join('L')}" fill="none" stroke="#9fd3f5" stroke-width="2.5" stroke-linejoin="round"/><line x1="0" y1="46" x2="900" y2="46" stroke="#ffffff40"/>`;
     h += `<text x="4" y="58">関西 06R</text><text x="896" y="58" text-anchor="end">新千歳 19L</text><text x="495" y="24" text-anchor="middle">FL350</text><text x="450" y="58" text-anchor="middle" opacity=".7">図は縮尺どおりではありません</text>`;
-    h += `<g transform="translate(${x} ${y - 4}) rotate(${ang})"><path d="M-11 0c0-2 3-3 6-3h10c4 0 7 2 8 3c-1 1-4 3-8 3h-10c-3 0-6-1-6-3z M3 0l-6-9h-3l3 9l-3 9h3z" fill="#ffb02e" stroke="#1c1503" stroke-width=".8"/></g>`;
+    /* 横から見た旅客機（右が機首）。上昇・降下の傾きに合わせて回す */
+    h += `<g transform="translate(${x} ${y - 5}) rotate(${ang}) scale(1.15)" fill="#ffb02e" stroke="#1c1503" stroke-width=".8" stroke-linejoin="round">` +
+      `<path d="M-13.5 -2.2L-16.5 -10.5H-13.2L-7.5 -2.4Z"/><path d="M-15.5 -0.6L-19 0.6H-12Z"/>` +
+      `<path d="M-15 -2.6Q-11 -2.4 -8 -2.4H10Q14 -2.4 15.6 0.2Q14.6 2.4 11 2.4H-8.5Q-12.5 2.4 -15 -2.6Z"/>` +
+      `<path d="M-2.5 1.6L-7.5 5.6H-4.6L3.5 1.6Z"/><path d="M1.2 2.4H6.6Q8.4 2.4 8.4 4.1Q8.4 5.8 6.6 5.8H1.2Q0.2 5.8 0.2 4.1Q0.2 2.4 1.2 2.4Z"/>` +
+      `<path d="M11.4 -1.4H13.6L14.4 -0.2H11.4Z" fill="#1c1503" stroke="none"/></g>`;
     $('#prof').innerHTML = h;
   }
   function drawStrip() {
