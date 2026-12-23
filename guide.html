@@ -24,6 +24,7 @@ button,select{font:inherit;color:inherit}button{cursor:pointer}
 .top{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:end;justify-content:space-between}
 h1{font:700 clamp(26px,3.4vw,38px)/1.15 B612,"Noto Sans JP",sans-serif}
 .ttl{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}.site{display:flex;gap:2px}.site a{display:flex;align-items:center;min-height:44px;padding:4px 12px;border-radius:7px;color:#dbe6ee;font-size:14px;text-decoration:none;border:1px solid transparent}.site a:hover{border-color:#ffffff59}.site a[aria-current=page]{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+@media(max-width:400px){.site a{padding:4px 7px;font-size:13px}}
 .sub{margin:8px auto 0;color:#dbe6ee;font-size:15px}
 .chs{display:flex;gap:6px;margin-top:12px;padding-bottom:4px}
 .chs button{flex:none;min-height:44px;padding:6px 12px;border-radius:7px;border:1px solid #ffffff59;background:none;color:#fff;font-size:14px}
@@ -145,7 +146,7 @@ main section{padding-block:clamp(32px,5vw,60px)}main h2{font-size:clamp(24px,3vw
 <body>
 <div class="deck">
 <header class="in top">
-<div class="ttl"><h1>A320neo MCDU教室</h1><nav class="site" aria-label="ページ"><a href="index.html">MCDUの練習</a><a href="guide.html" aria-current="page">離陸から着陸まで</a></nav></div>
+<div class="ttl"><h1>A320neo MCDU教室</h1><nav class="site" aria-label="ページ"><a href="index.html">MCDUの練習</a><a href="procedures.html">地上の手順書</a><a href="guide.html" aria-current="page">離陸から着陸まで</a></nav></div>
 </header>
 <p class="in sub">MSFS 2024のFlyByWire A320neo（A32NX）で、関西06Rから新千歳19Lまで。いつ、どのパネルの、どのスイッチを操作するか。</p>
 <div class="in"><div class="chs scroll" id="chs" role="group" aria-label="場面"></div></div>
@@ -194,7 +195,7 @@ main section{padding-block:clamp(32px,5vw,60px)}main h2{font-size:clamp(24px,3vw
 <li>新千歳19LのILS ZはCAT Iの方式です。実際の運航で自動着陸を使えるかは、航空会社の決まりによります。</li>
 <li>FlyByWireの機体は、版によって表示や動きが変わることがあります。MSFS 2024用の安定版 v2024.1.0 と、2026年12月の時点のFlyByWireの資料とソースコードにもとづいています。</li>
 <li>FlyByWireでは、MSFSの側の対応を待っているため、気象レーダーの雨雲の映像はまだ出ません。WXRとPWSのスイッチは、チェックリストどおりに操作します。</li>
-<li>管制との交信、地上走行、駐機場でのエンジン停止は扱っていません。</li></ul>
+<li>管制との交信は扱っていません。駐機場での準備と地上走行、着陸後のエンジン停止は<a href="procedures.html">「地上の手順書」</a>にあります。</li></ul>
 <p>学習用です。実際の運航や訓練には使えません。エアバス社、FlyByWire、航空会社とは関係のない、個人が作った教材です。</p></div>
 <div><h3>参考にした資料</h3><ul>
 <li>FlyByWire 初心者ガイド：<a href="https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-beginner-guide/takeoff-climb-cruise/">離陸・上昇・巡航</a>、<a href="https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-beginner-guide/descent/">降下</a>、<a href="https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-beginner-guide/landing/">ILS進入と着陸</a>、<a href="https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-beginner-guide/after-landing/">着陸後</a></li>

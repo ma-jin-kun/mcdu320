@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>地上の手順書 — A320neo MCDU教室</title>
+<meta name="claude:search" content="MSFS 2024のFlyByWire A320neo（A32NX）を、駐機場のCold & Darkから滑走路の手前まで準備する手順（電源、APU、頭上パネル、MCDU、プッシュバック、エンジン始動、地上走行）と、着陸後に駐機場でエンジンを止めてCold & Darkに戻すシャットダウンの手順。flyPadのチェックリスト付き。シムの横に開いて、印をつけながら使う手順書。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f6,#10161b);--ink:light-dark(#13202a,#e7edf2);--mute:light-dark(#4f5f6b,#a3b1bc);--line:light-dark(#d5dde2,#2c3841);--deck:light-dark(#4f6676,#22303a);--paper:light-dark(#ffffff,#18222a);--leader:light-dark(#9fb0bb,#4c5b66);--amber:#ffb02e;--ok:light-dark(#1d8a4a,#46d483);--link:light-dark(#0b5cad,#7cc0ff);--chip:light-dark(#e6ecf0,#24313b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.25;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--link)}
+.in{max-width:1180px;margin:0 auto;padding-inline:max(2vw,12px)}
+:focus-visible{outline:3px solid #7cc8ff;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+
+.deck{background:var(--deck);color:#fff;padding-block:18px 0}
+h1{font:700 clamp(26px,3.4vw,38px)/1.15 B612,"Noto Sans JP",sans-serif}
+.ttl{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.site{display:flex;flex-wrap:wrap;gap:2px}.site a{display:flex;align-items:center;min-height:44px;padding:4px 12px;border-radius:7px;color:#dbe6ee;font-size:14px;text-decoration:none;border:1px solid transparent}.site a:hover{border-color:#ffffff59}.site a[aria-current=page]{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+@media(max-width:400px){.site a{padding:4px 7px;font-size:13px}}
+.sub{margin:8px 0 0;color:#dbe6ee;font-size:15px;max-width:62em}
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+.parts button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:end;text-align:left;border:0;border-radius:10px 10px 0 0;padding:12px 16px 14px;background:#ffffff14;color:#fff}
+.parts button:hover{background:#ffffff22}
+.parts b{font-size:19px;line-height:1.3}.parts small{grid-column:1;font:13px B612,"Noto Sans JP",sans-serif;opacity:.85}
+.parts .c{grid-row:1/3;grid-column:2;font:700 15px B612,sans-serif;white-space:nowrap}
+.parts [aria-pressed=true]{background:var(--bg);color:var(--ink)}
+.parts [aria-pressed=true] small{opacity:.75}
+
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-block:8px}
+.prog{flex:1 1 220px;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.prog b{font:700 15px B612,sans-serif;color:var(--ink);white-space:nowrap}
+.meter{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--ok);transition:width .2s}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+.tools button{min-height:44px;padding:4px 14px;border-radius:8px;border:1px solid var(--line);background:var(--paper);font-size:14px}
+.tools .go{background:#14384f;border-color:#14384f;color:#fff;font-weight:700}
+.tools [aria-pressed=true]{background:var(--chip);border-color:var(--ok);font-weight:700}
+.tools .warn{border-color:#c0392b;color:light-dark(#a02b1f,#ff9b8f);font-weight:700}
+.sm{display:none}
+
+.lay{display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;align-items:start;padding-block:20px 40px}
+.toc{position:sticky;top:76px;font-size:14px}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc a{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:6px;align-items:baseline;padding:6px 8px;border-radius:7px;color:var(--ink);text-decoration:none;line-height:1.4}
+.toc a:hover{background:var(--chip)}
+.toc .n{font:700 12px B612,sans-serif;color:var(--mute)}
+.toc .c{font:12px B612,sans-serif;color:var(--mute);white-space:nowrap}
+.toc .done .c{color:var(--ok);font-weight:700}
+.toc .done .t{color:var(--mute)}
+.toc .lead{color:var(--mute);margin:0 0 10px;font-size:13.5px;line-height:1.6}
+
+.part:not(.cur){display:none}
+.lead2{margin:0 0 14px;font-size:15px;color:var(--mute)}
+.ph{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px 10px;margin-bottom:16px}
+.ph header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:center}
+.ph .no{grid-row:1/3;font:700 15px B612,sans-serif;background:#14384f;color:#fff;border-radius:7px;padding:4px 9px}
+.ph h2{font-size:20px}
+.ph .wh{grid-column:2;margin:0;font-size:13.5px;color:var(--mute)}
+.ph .c{grid-row:1/3;grid-column:3;font:700 14px B612,sans-serif;color:var(--mute);white-space:nowrap}
+.ph.done .no{background:var(--ok)}.ph.done .c{color:var(--ok)}
+.pre{margin:10px 0 0;font-size:15px}
+.note{margin:10px 0 0;font-size:14px;background:var(--chip);border-radius:8px;padding:8px 12px}
+
+.its{list-style:none;margin:8px 0 0;padding:0}
+.it{border-top:1px solid var(--line)}
+.it:first-child{border-top:0}
+.it label{display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 10px;padding:9px 4px;cursor:pointer;border-radius:8px}
+.it label:hover{background:light-dark(#f2f6f8,#1e2a33)}
+.it input,.ckc input{position:absolute;opacity:0;width:1px;height:1px}
+.bx{width:28px;height:28px;margin-top:1px;border:2px solid light-dark(#7d8d98,#6d7d88);border-radius:6px;display:grid;place-items:center;background:var(--paper)}
+.bx svg{width:18px;height:18px;opacity:0}
+input:checked+.bx{background:var(--ok);border-color:var(--ok)}
+input:checked+.bx svg{opacity:1}
+input:focus-visible+.bx{outline:3px solid #7cc8ff;outline-offset:2px}
+.r1{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.k{font:700 15.5px/1.4 B612,"Noto Sans JP",sans-serif;letter-spacing:.01em}
+.ld{flex:1 1 30px;border-bottom:2px dotted var(--leader);transform:translateY(-4px)}
+.v{font:700 15.5px/1.4 B612,"Noto Sans JP",sans-serif;color:light-dark(#0d4b75,#8fd0ff);text-align:right;margin-left:auto}
+.r2{display:block;margin-top:2px;font-size:14px;color:var(--mute);line-height:1.6}
+.r2:empty{display:none}
+.wc{display:inline-block;font-size:12px;line-height:1.5;padding:0 7px;border-radius:5px;background:var(--chip);color:var(--ink);margin-right:6px;vertical-align:1px}
+.tg{display:inline-block;font-size:12px;line-height:1.5;padding:0 7px;border-radius:5px;margin-right:6px;vertical-align:1px;font-weight:700}
+.it.w .tg{background:#ffb02e33;color:light-dark(#7a4b00,#ffcf7d)}
+.it.opt .tg{background:light-dark(#e9e4f5,#2e2840);color:light-dark(#4b3c7a,#c9bdf2)}
+.it.w .bx{border-style:dashed}
+.it.on .k,.it.on .v{opacity:.5}
+.ch{display:inline-block;margin:0 0 8px 48px;font-size:14px;font-weight:700}
+
+.ckc{margin:14px -6px 8px;background:#0f1720;color:#cfe0ea;border-radius:12px;padding:12px 14px 6px;border:2px solid #2b3946}
+.ckc h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font:700 15px B612,sans-serif;color:#4fd8ff;letter-spacing:.04em}
+.ckc h3 small{font:12.5px "Noto Sans JP",sans-serif;color:#8fa6b6;letter-spacing:0}
+.ckc ol{list-style:none;margin:6px 0 0;padding:0}
+.ckc li{border-top:1px solid #22303c}
+.ckc label{display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 10px;padding:8px 2px;cursor:pointer}
+.ckc .bx{background:#0f1720;border-color:#4b6274}
+.ckc input:checked+.bx{background:#4fd8ff;border-color:#4fd8ff}
+.ckc input:checked+.bx path{stroke:#06222d}
+.ckc .ld{border-color:#3f5566}
+.ckc .v{color:#4fd8ff}
+.ckc .r2{color:#8fa6b6}
+.ckc .au{display:inline-block;font-size:11.5px;padding:0 6px;border-radius:4px;border:1px solid #4b6274;color:#a9c3d4;margin-right:6px}
+.ckc li.on .k,.ckc li.on .v{opacity:.5}
+
+.end{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:light-dark(#14384f,#1d4a66);color:#fff;border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.end p{margin:0;flex:1 1 280px}
+.end a{display:inline-flex;align-items:center;min-height:44px;padding:4px 16px;border-radius:8px;background:var(--amber);color:#1c1503;font-weight:700;text-decoration:none}
+.begin{background:var(--chip);border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:15px}
+.begin p{margin:0}.begin a{font-weight:700}
+
+.about{border-top:1px solid var(--line);padding-block:24px 48px;font-size:15px}
+.about h2{font-size:20px;margin-bottom:8px}
+.about ul{margin:6px 0 0;padding-left:1.3em}.about li{margin:3px 0}
+.about .ag{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px 32px}
+.about h3{font-size:16px;margin-top:6px}
+.about p{margin:8px 0 0;color:var(--mute)}
+
+@media(max-width:860px){
+  .lay{grid-template-columns:minmax(0,1fr);gap:0;padding-top:12px}
+  .toc{position:static;margin-bottom:12px}
+  .toc ol{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+  .toc li{flex:none}
+  .toc a{display:flex;gap:6px;border:1px solid var(--line);background:var(--paper);white-space:nowrap;min-height:44px;align-items:center}
+  .toc .lead{display:none}
+  html{scroll-padding-top:120px}
+}
+@media(max-width:560px){
+  .parts button{padding:10px 12px 12px}.parts b{font-size:17px}.parts .c{grid-row:auto;grid-column:1;font-size:13px}
+  .ph{padding:14px 12px 8px;border-radius:10px}
+  .ph h2{font-size:18px}
+  .it label,.ckc label{grid-template-columns:30px minmax(0,1fr);gap:0 8px}
+  .ch{margin-left:38px}
+  .bar .in{flex-wrap:nowrap;gap:8px}
+  .prog{flex:1 1 auto;gap:6px}.prog .pn{display:none}
+  .tools{flex-wrap:nowrap;gap:4px}.tools button{padding:4px 9px}
+  .lg{display:none}.sm{display:inline}
+  #print{display:none}
+  html{scroll-padding-top:110px}
+  .k,.v{font-size:14.5px}
+}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff;color:#000;font-size:10pt;line-height:1.45}
+  .deck,.bar,.toc,.ch,.end a,.begin a,.about .src{display:none!important}
+  .lay{display:block;padding:0}
+  .part{display:block!important;break-before:page;column-count:2;column-gap:7mm;column-fill:auto}
+  .part::before,.lead2,.begin,.end{column-span:all}
+  .part:first-of-type{break-before:auto}
+  .part::before{content:attr(data-title);display:block;font:700 15pt "Noto Sans JP",sans-serif;margin-bottom:6px}
+  .ph{border:1px solid #888;border-radius:6px;padding:6px 8px 2px;margin-bottom:6px;background:#fff;break-inside:auto}
+  .ph h2{font-size:11.5pt}.ph .no{font-size:9pt;padding:2px 6px}.ph .c,.wc{display:none}.ph .wh,.pre,.note{font-size:8.5pt}.note{padding:3px 6px}
+  .ph header{break-after:avoid}
+  .it,.ckc li{break-inside:avoid}
+  .it label,.ckc label{padding:3px 2px;grid-template-columns:20px minmax(0,1fr)}
+  .bx{width:14px;height:14px;border:1.5px solid #000;border-radius:2px;background:#fff!important}
+  .bx svg{display:none}
+  .k,.v{font-size:10pt;color:#000}.it.on .k,.it.on .v,.ckc li.on .k,.ckc li.on .v{opacity:1}
+  .r2{font-size:8.5pt;color:#333}
+  .ckc{background:#fff;color:#000;border:1.5px solid #000;margin:6px 0;padding:6px 8px 2px}
+  .ckc h3{color:#000}.ckc .v{color:#000}.ckc .r2,.ckc h3 small{color:#333}.ckc .au{color:#333;border-color:#888}.ckc li{border-color:#ccc}
+  .end,.begin{background:#fff;color:#000;border:1px solid #888;padding:6px 10px}
+  .about{font-size:8.5pt;padding:8px 0 0}
+}
+</style>
+</head>
+<body>
+<header class="deck">
+<div class="in">
+<div class="ttl"><h1>A320neo MCDU教室</h1><nav class="site" aria-label="ページ"><a href="index.html">MCDUの練習</a><a href="procedures.html" aria-current="page">地上の手順書</a><a href="guide.html">離陸から着陸まで</a></nav></div>
+<p class="sub">MSFS 2024のFlyByWire A320neo（A32NX）を、駐機場の Cold & Dark から動かし、着陸後にまた Cold & Dark に戻すまでの手順書。シムの横に開いて、上から順に印をつけながら使います。</p>
+<div class="parts" id="parts" role="group" aria-label="手順書"></div>
+</div>
+</header>
+<div class="bar"><div class="in">
+<div class="prog"><b id="pc"></b><span class="meter" aria-hidden="true"><i id="pm"></i></span></div>
+<div class="tools">
+<button class="go" id="next"><span class="lg">次の未チェックへ</span><span class="sm">次へ</span></button>
+<button id="wake" aria-pressed="false" hidden><span class="lg">画面を消さない</span><span class="sm">画面ON</span></button>
+<button id="print">印刷</button>
+<button id="reset"><span class="lg">印を全部消す</span><span class="sm">消す</span></button>
+</div>
+</div></div>
+<main class="in lay">
+<nav class="toc" id="toc" aria-label="手順の段階"></nav>
+<div id="doc"></div>
+</main>
+<section class="about"><div class="in">
+<h2>この手順書について</h2>
+<div class="ag">
+<div><h3>使い方と、簡単にしているところ</h3><ul>
+<li>印はこの端末のブラウザに残ります。次の飛行の前に「印を全部消す」を押してください（2回押すと消えます）。</li>
+<li>印刷すると、2つの手順書が、印のない紙のチェックリストになります。</li>
+<li>黒い枠はflyPadのチェックリストです。「自動で印」の項目は、flyPadのSettingsのRealismで「Autofill Checklist」を入れると、スイッチの位置を見て自動で済みになります。</li>
+<li>値は「MCDU教室」の計画書A（関西06R → 新千歳19L）に合わせています。QNH 1015、ATCの番号2455、最初の高度7000は練習用の架空の値です。</li>
+<li>FlyByWireの初心者向けの手順を中心に、実機の手順（SOP）から、シムで操作できる項目を足しています。外まわりの点検や、2人で分担する確かめ合いは省いています。</li>
+<li>管制との交信は、許可をもらう場面だけを書いています。</li>
+<li>FlyByWireの機体は、版によって表示や動きが変わることがあります。MSFS 2024用の安定版 v2024.1.0 と、2026年12月の時点の資料とソースコードにもとづいています。</li></ul>
+<p>学習用です。実際の運航や訓練には使えません。エアバス社、FlyByWire、航空会社とは関係のない、個人が作った教材です。</p></div>
+<div class="src"><h3>確かめた資料</h3><ul>
+<li>FlyByWire 初心者ガイド：<a href="https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-beginner-guide/starting-the-aircraft/">Starting the Aircraft</a>、<a href="https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-beginner-guide/engine-start-taxi/">Engine Start and Taxi</a>、<a href="https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-beginner-guide/after-landing/">After Landing</a>、<a href="https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-beginner-guide/powering-down/">Powering Down</a></li>
+<li><a href="https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-sop/">FlyByWire：SOPとチェックリスト</a>（チェックリストは2024年4月1日版）</li>
+<li><a href="https://docs.flybywiresim.com/aircraft/common/flypados3/checklists/">flyPadのチェックリスト</a>：項目はFlyByWireの<a href="https://github.com/flybywiresim/aircraft">ソースコード</a>のchecklists.json5で確かめました</li>
+<li><a href="https://docs.flybywiresim.com/aircraft/common/flypados3/ground/">flyPadのGround</a>（電源車・給油・乗客・プッシュバック）、<a href="https://docs.flybywiresim.com/aircraft/common/flypados3/presets/">Presets</a></li>
+<li><a href="https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/">FlyByWire：操縦席の案内（Flight Deck）</a></li>
+</ul></div>
+</div>
+</div></section>
+<script src="js/proc-data.js"></script>
+<script src="js/proc.js"></script>
+</body>
+</html>

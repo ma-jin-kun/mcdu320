@@ -30,6 +30,7 @@ button,select{font:inherit;color:inherit}button{cursor:pointer}
 .top{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:end;justify-content:space-between}
 h1{font:700 clamp(26px,3.4vw,38px)/1.15 B612,"Noto Sans JP",sans-serif}
 .ttl{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}.site{display:flex;gap:2px}.site a{display:flex;align-items:center;min-height:44px;padding:4px 12px;border-radius:7px;color:#dbe6ee;font-size:14px;text-decoration:none;border:1px solid transparent}.site a:hover{border-color:#ffffff59}.site a[aria-current=page]{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+@media(max-width:400px){.site a{padding:4px 7px;font-size:13px}}
 .modes{display:flex;gap:4px;background:var(--deck2);border-radius:10px;padding:4px}
 .modes button{border:0;background:none;color:#dbe6ee;min-height:44px;padding:6px 16px;border-radius:7px;font-size:15px}
 .modes [aria-pressed=true]{background:#fff;color:#13202a;font-weight:700}
@@ -42,7 +43,7 @@ h1{font:700 clamp(26px,3.4vw,38px)/1.15 B612,"Noto Sans JP",sans-serif}
 </style>
 <div class="deck">
 <header class="in top">
-<div class="ttl"><h1>A320neo MCDU教室</h1><nav class="site" aria-label="ページ"><a href="index.html" aria-current="page">MCDUの練習</a><a href="guide.html">離陸から着陸まで</a></nav></div>
+<div class="ttl"><h1>A320neo MCDU教室</h1><nav class="site" aria-label="ページ"><a href="index.html" aria-current="page">MCDUの練習</a><a href="procedures.html">地上の手順書</a><a href="guide.html">離陸から着陸まで</a></nav></div>
 <div class="modes" role="group" aria-label="学び方">
 <button data-m="demo" aria-pressed="true">見本を見る</button><button data-m="guide" aria-pressed="false">ガイドつき練習</button><button data-m="self" aria-pressed="false">自力チャレンジ</button>
 </div>
@@ -203,7 +204,8 @@ dialog{border:0;border-radius:12px;max-width:min(460px,calc(100vw - 32px));paddi
 <li>V1/VR/V2 DISAGREEのような注意は、機体によって出ないものもあります。</li>
 <li>「重さと燃料」「離陸の図」「進入の図」は、実機にはない補助の図です。</li>
 <li>巡航・降下のPERFページは、見るだけです。上昇と、着陸をやめるときのページは入れていません。</li>
-<li>MCDU以外のスイッチを使う離陸から着陸までの操作は、<a href="guide.html">「離陸から着陸まで」</a>のページで説明しています。</li></ul></div>
+<li>MCDU以外のスイッチを使う離陸から着陸までの操作は、<a href="guide.html">「離陸から着陸まで」</a>のページで説明しています。</li>
+<li>Cold & Dark からの準備と、着陸後のシャットダウンの手順は、<a href="procedures.html">「地上の手順書」</a>にまとめています。</li></ul></div>
 <div><h3>参考にした資料</h3><ul>
 <li>AIP Japan（国土交通省航空局の航空路誌）関西国際空港・新千歳空港の章。<a href="https://nagodede.github.io/aip/japan/documents/RJBB_full.pdf">関西</a>と<a href="https://nagodede.github.io/aip/japan/documents/RJCC_full.pdf">新千歳</a>の写し（第三者のサイトにあるもの）を参照しました</li>
 <li><a href="https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/mcdu/">FlyByWire A32NX ドキュメント</a>：MCDUの操作と表示（シミュレーター用の解説）</li>
