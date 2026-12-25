@@ -34,6 +34,13 @@ h1{font:700 clamp(26px,3.4vw,38px)/1.15 B612,"Noto Sans JP",sans-serif}
 .modes{display:flex;gap:4px;background:var(--deck2);border-radius:10px;padding:4px}
 .modes button{border:0;background:none;color:#dbe6ee;min-height:44px;padding:6px 16px;border-radius:7px;font-size:15px}
 .modes [aria-pressed=true]{background:#fff;color:#13202a;font-weight:700}
+.menu{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flow{display:flex;align-items:center;gap:4px;background:var(--deck2);border-radius:10px;padding:4px 4px 4px 12px}
+.flow span{font-size:13px;color:#dbe6ee;margin-right:4px;white-space:nowrap}
+.flow button{border:0;background:none;color:#dbe6ee;min-height:44px;padding:6px 14px;border-radius:7px;font-size:14px}
+.flow [aria-pressed=true]{background:#fff;color:#13202a;font-weight:700}
+[data-mode=self] .flow{display:none}
+.strip .nx{font-weight:700;color:#0b4a73}
 .chs{display:flex;gap:6px;margin-top:14px;padding-bottom:4px}
 .chs button{flex:none;min-height:44px;padding:6px 14px;border-radius:7px;border:1px solid #ffffff59;background:none;color:#fff;font-size:14px}
 .chs [aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#1c1503;font-weight:700}
@@ -44,8 +51,11 @@ h1{font:700 clamp(26px,3.4vw,38px)/1.15 B612,"Noto Sans JP",sans-serif}
 <div class="deck">
 <header class="in top">
 <div class="ttl"><h1>A320neo MCDU教室</h1><nav class="site" aria-label="ページ"><a href="index.html" aria-current="page">MCDUの練習</a><a href="procedures.html">地上の手順書</a><a href="guide.html">離陸から着陸まで</a><a href="doc/index.html" target="_blank" rel="noopener">使い方</a></nav></div>
+<div class="menu">
 <div class="modes" role="group" aria-label="学び方">
 <button data-m="demo" aria-pressed="true">見本を見る</button><button data-m="guide" aria-pressed="false">ガイドつき練習</button><button data-m="self" aria-pressed="false">自力チャレンジ</button>
+</div>
+<div class="flow" role="group" aria-label="章の終わりで"><span>章の終わりで</span><button data-f="cont" aria-pressed="true" title="章の最後まで進むと、そのまま次の章へ進みます">連続</button><button data-f="stop" aria-pressed="false" title="章の最後で止まります">章ごと</button></div>
 </div>
 </header>
 <div class="in"><div class="chs scroll" id="chs" role="group" aria-label="章"></div></div>
@@ -64,7 +74,7 @@ h1{font:700 clamp(26px,3.4vw,38px)/1.15 B612,"Noto Sans JP",sans-serif}
 kbd{display:inline-block;font:14px/1.5 "B612 Mono",monospace;background:#26333c;color:#fff;border-radius:5px;padding:0 7px;margin:0 2px;white-space:nowrap}
 .term{border:0;background:none;padding:0;color:#0b5cad;text-decoration:underline;text-underline-offset:3px;font-weight:700}
 main .term{color:var(--link)}
-@media(min-width:1100px){.strip{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) auto;min-height:124px}.strip details{grid-column:2;grid-row:1;border-top:0;border-left:1px solid #cfd7dc;padding:0 0 0 22px}.strip summary{display:none}.strip details p{margin:0}.strip .ctl{grid-column:3;max-width:350px}}
+@media(min-width:1100px){.strip{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) auto;min-height:124px}.strip.end>div:first-child{grid-column:1/span 2}.strip details{grid-column:2;grid-row:1;border-top:0;border-left:1px solid #cfd7dc;padding:0 0 0 22px}.strip summary{display:none}.strip details p{margin:0}.strip .ctl{grid-column:3;max-width:350px}}
 .res{grid-column:1/-1;border-top:1px solid #cfd7dc;padding-top:10px}
 .res ul{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:6px 18px}
 .res li{display:grid;grid-template-columns:26px minmax(0,1fr);font-size:14px;line-height:1.5}
@@ -151,7 +161,7 @@ main .term{color:var(--link)}
 <style>
 .tabs,.mini{display:none}
 @media(max-width:699px){
-.deck{padding-block:12px 0}.top{gap:8px}h1{font-size:24px}.modes{width:100%}.modes button{flex:1;padding:6px 4px;font-size:14px}
+.deck{padding-block:12px 0}.top{gap:8px}h1{font-size:24px}.menu{width:100%;gap:6px}.modes{width:100%}.modes button{flex:1;padding:6px 4px;font-size:14px}.flow{width:100%;padding-left:10px}.flow button{flex:1;padding:6px 4px}
 .chs{margin-top:8px}.strip{grid-template-columns:minmax(0,1fr);padding:8px 12px;margin-top:8px;gap:6px}.strip h2{font-size:18px;margin:0}.strip .no{font-size:13px}.strip .d,.strip .ctl .go,.strip .say{display:none}.strip.end .d{display:block}.ctl{justify-content:flex-start}.ctl button,.ctl select{padding:6px 10px;font-size:14px}.ctl:not(:has(:not(.go))){display:none}
 .mini{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;position:sticky;top:0;z-index:4;background:#14384f;color:#fff;padding:7px 12px;margin-top:8px;min-height:56px;font-size:15px;line-height:1.5}.mini.bad{background:#fff1cf;color:#4a3300}.mini kbd{background:#fff;color:#13202a}.mini.bad kbd{background:#26333c;color:#fff}.mini button.go{min-height:44px;border:0;border-radius:8px;padding:6px 12px;background:var(--amber);color:#1c1503;font-weight:700;font-size:14px}
 [data-tab=mcdu] .cols{padding-inline:6px}
