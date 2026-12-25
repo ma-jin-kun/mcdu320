@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>使い方 | A320neo MCDU教室</title>
+<meta name="description" content="A320neo MCDU教室の画面の見方と操作のしかた">
+<style>
+:root{--hline:light-dark(#d6dbe1,#3d4349);--hcard:light-dark(#f3f5f8,#2b2f35);--hink:light-dark(#1d2329,#e9edf1);--hmute:light-dark(#5b6570,#a9b2bb);--hacc:light-dark(#1764c0,#8cc8ff)}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:light-dark(#fff,#1b1e22);color:var(--hink);font-size:16px}
+.in{max-width:1020px;margin:0 auto;padding:0 20px}
+a{color:var(--hacc)}
+.dh{background:light-dark(#eef3f9,#22272d);border-bottom:1px solid var(--hline);padding:18px 0 14px}
+.dh .dk{margin:0;font-size:14px}.dh .dk a{text-decoration:none;font-weight:700}
+.dh h1{font-size:clamp(28px,4vw,40px);margin:4px 0 6px}
+.dh .lead{max-width:46em;line-height:1.8;margin:0 0 10px}
+.btn{display:inline-block;padding:10px 18px;border-radius:10px;background:var(--hacc);color:light-dark(#fff,#111);font-weight:700;text-decoration:none}
+main{padding:6px 0 30px}
+footer{border-top:1px solid var(--hline);padding:14px 20px 30px;color:var(--hmute);font-size:14px}
+.hp{max-width:980px}
+.hp h3.hh{font-size:clamp(22px,2.6vw,28px);margin:40px 0 10px;padding-top:12px;border-top:1px solid var(--hline)}
+.hp h4{font-size:18px;margin:26px 0 6px}
+.hp p,.hp li,.hp dd{line-height:1.8}
+.hp .htoc{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px;padding:0;list-style:none}
+.hp .htoc a{display:inline-block;padding:8px 14px;border-radius:10px;border:1px solid var(--hline);background:var(--hcard);color:var(--hink);text-decoration:none;font-weight:700;font-size:15px}
+.hp .htoc a:hover{border-color:var(--hacc)}
+.hp dl.htabs{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:8px 0}
+.hp dl.htabs dt{font-weight:700}.hp dl.htabs dd{margin:0}
+@media(max-width:560px){.hp dl.htabs{grid-template-columns:1fr}.hp dl.htabs dd{margin:0 0 8px}}
+.hshot{margin:14px 0 6px}
+.hsw{position:relative;display:block;max-width:100%;border-radius:10px;overflow:hidden;border:1px solid var(--hline);background:#202428}
+.hsw img{display:block;width:100%;height:auto}
+.hcn{position:absolute;transform:translate(-50%,-50%);width:var(--hb);height:var(--hb);border-radius:50%;background:#e8453c;color:#fff;font-weight:700;font-size:calc(var(--hb)*.56);line-height:var(--hb);text-align:center;box-shadow:0 0 0 2px #fff,0 2px 6px rgba(0,0,0,.55);font-family:system-ui,sans-serif}
+.hp{--hb:clamp(18px,2.4vw,26px)}
+.hshot figcaption{font-size:14px;color:var(--hmute);margin-top:6px}
+.hcl{list-style:none;counter-reset:hc;padding:0;margin:8px 0 14px}
+.hcl li{counter-increment:hc;position:relative;padding-left:36px;margin:8px 0}
+.hcl li::before{content:counter(hc);position:absolute;left:0;top:3px;width:24px;height:24px;border-radius:50%;background:#e8453c;color:#fff;font:700 13px/24px system-ui,sans-serif;text-align:center}
+.hcl li b{margin-right:.6em}
+.hp ol.hsteps{padding-left:1.6em}.hp ol.hsteps li{margin:4px 0}
+.hp ul.hlist{padding-left:1.3em}.hp ul.hlist li{margin:5px 0}
+.hkeys{border-collapse:collapse;margin:8px 0 6px;min-width:min(100%,560px)}
+.hkeys th,.hkeys td{border:1px solid var(--hline);padding:8px 12px;text-align:left;vertical-align:top}
+.hkeys th{background:var(--hcard)}
+.hkeys td:first-child{white-space:nowrap;font-weight:700;font-family:system-ui,sans-serif}
+.hgo{display:inline-block;margin:4px 0 10px;padding:9px 16px;border-radius:10px;border:1px solid var(--hacc);background:transparent;color:var(--hacc);font-weight:700;font-size:15px;text-decoration:none}
+.hgo:hover{background:var(--hacc);color:#111}
+.hrow{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.hrow>figure{flex:1 1 280px;max-width:330px;margin-top:14px}
+@media print{
+:root{color-scheme:light}
+.btn,.hgo,.htoc{display:none!important}
+.hshot,.hcl li,.hkeys{break-inside:avoid}
+h3.hh{break-after:avoid}
+body{font-size:12pt}
+}
+.hsw{background:#e9eef3}
+.hrow>figure{max-width:300px}
+.hnote{border-left:4px solid var(--hacc);background:var(--hcard);padding:10px 14px;border-radius:0 10px 10px 0;line-height:1.8}
+.htw{overflow-x:auto}
+.hkeys td:first-child{white-space:normal;min-width:7em}
+</style>
+
+</head>
+<body>
+<header class="dh"><div class="in">
+<p class="dk"><a href="../index.html">A320neo MCDU教室</a></p>
+<h1>使い方</h1>
+<p class="lead">アプリの画面の見方と、操作のしかたをまとめました。画面写真の番号と、その下の説明の番号が対応しています。画面写真は主にパソコンの横長の画面で撮ったものです。スマホでは並び方が変わりますが、使い方は同じです（<a href="#h-mobile">8 スマートフォン・タブレット</a>）。</p>
+<p><a class="btn" href="../index.html">アプリを開く</a></p>
+<nav aria-label="目次" class="hp" style="max-width:none"><ul class="htoc">
+<li><a href="#h-all">1 アプリの全体</a></li>
+<li><a href="#h-screen">2 MCDUの練習の画面</a></li>
+<li><a href="#h-modes">3 3つの学び方</a></li>
+<li><a href="#h-keys">4 MCDUのキーとキーボード</a></li>
+<li><a href="#h-plan">5 計画書と航法画面</a></li>
+<li><a href="#h-guide">6 離陸から着陸まで</a></li>
+<li><a href="#h-proc">7 地上の手順書</a></li>
+<li><a href="#h-mobile">8 スマートフォン・タブレットでの使い方</a></li>
+<li><a href="#h-ops">9 操作一覧</a></li>
+<li><a href="#h-note">10 記録と、実機とのちがい</a></li>
+</ul></nav>
+</div></header>
+<main class="in hp">
+
+<h3 class="hh" id="h-all">1 アプリの全体</h3>
+<p>エアバスA320neoの飛行管理装置（FMS）に、飛行計画を入れる操作を練習するアプリです。MSFS 2024のFlyByWire A320neo（A32NX）で飛ぶときの手順書もついています。ページは3つあり、どのページでも、いちばん上の見出しの横から切り替えられます。</p>
+<dl class="htabs"><dt>MCDUの練習</dt><dd>はじめに開くページです。MCDU（FMSに入力するキーボードつきの画面）を、13の章に分けて練習します（<a href="#h-screen">2</a>〜<a href="#h-plan">5</a>）。</dd><dt>地上の手順書</dt><dd>駐機場の Cold & Dark（電源が全部切れた状態）から滑走路の手前までの準備と、着陸後に Cold & Dark に戻すまでの手順です（<a href="#h-proc">7</a>）。</dd><dt>離陸から着陸まで</dt><dd>滑走路の手前から、離陸・自動操縦・着陸・着陸後のチェックリストまで、どのパネルのどのスイッチをいつ操作するかを、図で順に見せます（<a href="#h-guide">6</a>）。</dd></dl>
+<p>おすすめの進め方です。</p><ol class="hsteps"><li>「MCDUの練習」の13章を、「ガイドつき練習」で順に進める（<a href="#h-modes">3</a>）</li><li>計画書だけを見て入れる「自力チャレンジ」で、身についたかを確かめる</li><li>シムで飛ぶときは、「地上の手順書」の「出発の準備」→「離陸から着陸まで」→「地上の手順書」の「シャットダウン」の順に、横に開いて使う</li></ol>
+<p class="hnote">インストールは不要です。パソコン・タブレット・スマホのブラウザで開くだけで使えます。便名と数値は、練習用の架空のものです。</p>
+<h3 class="hh" id="h-screen">2 MCDUの練習の画面</h3>
+<p>関西国際（RJBB）から新千歳（RJCC）までの飛行計画を、出発前から到着前まで入れていきます。開いた直後は、1章「画面とキー」の「見本を見る」です。</p>
+<figure class="hshot"><div class="hsw"><img src="img/main.webp" width="1920" height="1512" alt="「MCDUの練習」の画面（パソコン、ガイドつき練習、3章「INIT A」の2番目の手順）の画面写真。番号は下の説明に対応" loading="lazy" decoding="async"><span class="hcn" style="left:30.74%;top:4.76%" aria-hidden="true">1</span><span class="hcn" style="left:66.09%;top:4.37%" aria-hidden="true">2</span><span class="hcn" style="left:2.00%;top:10.71%" aria-hidden="true">3</span><span class="hcn" style="left:2.51%;top:20.08%" aria-hidden="true">4</span><span class="hcn" style="left:35.19%;top:20.44%" aria-hidden="true">5</span><span class="hcn" style="left:78.66%;top:20.44%" aria-hidden="true">6</span><span class="hcn" style="left:4.18%;top:35.96%" aria-hidden="true">7</span><span class="hcn" style="left:31.65%;top:40.35%" aria-hidden="true">8</span><span class="hcn" style="left:45.95%;top:75.69%" aria-hidden="true">9</span><span class="hcn" style="left:57.93%;top:30.46%" aria-hidden="true">10</span><span class="hcn" style="left:58.79%;top:83.43%" aria-hidden="true">11</span><span class="hcn" style="left:57.93%;top:88.89%" aria-hidden="true">12</span></div></figure>
+<ol class="hcl"><li><b>ページの切り替え</b>「MCDUの練習」「地上の手順書」「離陸から着陸まで」を切り替えます。</li><li><b>学び方</b>「見本を見る」「ガイドつき練習」「自力チャレンジ」を選びます（<a href="#h-modes">3</a>）。</li><li><b>章</b>13の章です。押すとその章の最初から始まります。終えた章には ✓ がつきます。</li><li><b>いまの手順</b>章の名前と手順の番号（例：INIT A　2／8）、やることが出ます。<b>1R</b> のような黒い札は押すキーです（<a href="#h-keys">4</a>）。下線のある言葉を押すと、用語の説明が開きます。</li><li><b>なぜ？</b>その操作をする理由です。広い画面ではいつも出ています。</li><li><b>手順のボタン</b>「前の手順」「章の最初から」など。学び方によって変わります。</li><li><b>飛行計画書</b>入れる値が書かれた紙です（<a href="#h-plan">5</a>）。いまの手順で使う行が黄色になります。</li><li><b>MCDUの画面</b>入力した内容が、実機と同じ色で表示されます。</li><li><b>光っているキー</b>次に押すキーがオレンジの枠で光ります（ガイドつき練習のとき）。</li><li><b>図の切り替え</b>「航法画面」「重さと燃料」「離陸の図」（到着前の章では「進入の図」）を切り替えます。</li><li><b>縮尺</b>航法画面の縮尺（海里）を選びます。</li><li><b>補助の表示</b>海岸線と、経路の「切れ目」の印を重ねます。実機にはない、練習用の補助です。</li></ol>
+<p>ページのいちばん下には、MCDUの文字の色の意味、用語の一覧、実機とのちがいと参考にした資料があります。</p>
+<h3 class="hh" id="h-modes">3 3つの学び方</h3>
+<h4>見本を見る</h4><p>手順に合わせて、MCDUのキーが自動で押されていきます。キーを自分で押すことはできません。</p>
+<figure class="hshot"><div class="hsw"><img src="img/demo.webp" width="1867" height="210" alt="「見本を見る」の手順のボタンの画面写真。番号は下の説明に対応" loading="lazy" decoding="async"><span class="hcn" style="left:74.57%;top:31.43%" aria-hidden="true">1</span><span class="hcn" style="left:82.44%;top:31.43%" aria-hidden="true">2</span><span class="hcn" style="left:90.32%;top:31.43%" aria-hidden="true">3</span><span class="hcn" style="left:88.09%;top:68.57%" aria-hidden="true">4</span></div></figure>
+<ol class="hcl"><li><b>前の手順</b>1つ前の手順に戻ります。</li><li><b>再生する</b>手順を続けて進めます。再生中は「止める」になります。</li><li><b>1手進む</b>キーを1回だけ押して止まります。</li><li><b>速さ</b>再生の速さを「ゆっくり」「ふつう」「速い」から選びます。</li></ol>
+<h4>ガイドつき練習</h4><p>自分でキーを押して進めます。</p><ul class="hlist"><li>次に押すキーがオレンジの枠で光ります。違うキーを押すと、手順の下に黄色い帯で理由が出て、先へは進みません。</li><li>画面を見て確かめるだけの手順では、「確かめた」のボタンを押すと進みます。</li><li>「前の手順」で1つ戻り、「章の最初から」でその章をやり直します。</li><li>章の最後まで進むと「この章はここまで」と出ます。「次の章へ」で次の章に進み、「もう一度」でやり直します。最後の13章を終えると「自力チャレンジへ」が出ます。</li></ul>
+<h4>自力チャレンジ</h4><p>キーは光りません。計画書だけを見て入れ、最後に採点します。</p>
+<figure class="hshot"><div class="hsw"><img src="img/self.webp" width="1920" height="963" alt="「自力チャレンジ」で採点したところ（範囲：経路まで）の画面写真。番号は下の説明に対応" loading="lazy" decoding="async"><span class="hcn" style="left:2.00%;top:16.82%" aria-hidden="true">1</span><span class="hcn" style="left:2.51%;top:26.46%" aria-hidden="true">2</span><span class="hcn" style="left:73.51%;top:29.33%" aria-hidden="true">3</span><span class="hcn" style="left:88.70%;top:29.30%" aria-hidden="true">4</span><span class="hcn" style="left:88.66%;top:37.43%" aria-hidden="true">5</span><span class="hcn" style="left:2.51%;top:47.05%" aria-hidden="true">6</span><span class="hcn" style="left:26.15%;top:59.50%" aria-hidden="true">7</span></div></figure>
+<ol class="hcl"><li><b>計画書</b>A（EDU320）、B（EDU118）、C（EDU652）の3つから選びます。経路と値がそれぞれ違います。全部正解すると ✓ がつきます。</li><li><b>押したキーの数</b>少ないほど、むだのない入れ方です。</li><li><b>範囲</b>「出発前を全部」「経路まで」「到着前」から選びます。</li><li><b>最初から</b>MCDUを最初の状態に戻します。</li><li><b>採点する</b>入れた内容を、計画書とくらべます。</li><li><b>結果</b>何項目が正解だったかが出ます。</li><li><b>× の項目</b>入れた値、計画書の値、直す場所（ページと行）が出ます。直してから、もう一度採点できます。</li></ol>
+<dl class="htabs"><dt>出発前を全部</dt><dd>INIT A、F-PLN、SEC F-PLN、RAD NAV、INIT B、PERFの順に、出発前の設定を全部入れます。</dd><dt>経路まで</dt><dd>INIT AとF-PLNを入れ、経路の切れ目をなくすまで。</dd><dt>到着前</dt><dd>巡航中から始め、計画書の3ページ目を見て、PERFの進入ページを入れます。</dd></dl>
+<h3 class="hh" id="h-keys">4 MCDUのキーとキーボード</h3>
+<figure class="hshot" style="max-width:420px"><div class="hsw"><img src="img/mcdu.webp" width="579" height="991" alt="MCDUの画面写真。番号は下の説明に対応" loading="lazy" decoding="async"><span class="hcn" style="left:3.90%;top:7.90%" aria-hidden="true">1</span><span class="hcn" style="left:86.30%;top:7.90%" aria-hidden="true">2</span><span class="hcn" style="left:16.00%;top:4.80%" aria-hidden="true">3</span><span class="hcn" style="left:16.00%;top:34.80%" aria-hidden="true">4</span><span class="hcn" style="left:3.90%;top:41.60%" aria-hidden="true">5</span><span class="hcn" style="left:3.90%;top:59.50%" aria-hidden="true">6</span><span class="hcn" style="left:3.90%;top:70.70%" aria-hidden="true">7</span><span class="hcn" style="left:39.60%;top:54.60%" aria-hidden="true">8</span><span class="hcn" style="left:84.60%;top:86.90%" aria-hidden="true">9</span><span class="hcn" style="left:60.90%;top:74.00%" aria-hidden="true">10</span></div></figure>
+<ol class="hcl"><li><b>左の行選択キー</b>画面の横の6つずつのキーです。手順の文では、左の上から1番目を <b>1L</b>、6番目を <b>6L</b> と書きます。</li><li><b>右の行選択キー</b>右の上から1番目が <b>1R</b> です。</li><li><b>画面</b>いちばん上がページの名前です。ページが続くときは、右上に → が出ます。</li><li><b>スクラッチパッド</b>いちばん下の行です。打った文字はまずここに入り、行選択キーを押すと、その行に送られます。</li><li><b>ページキー</b>INIT、F-PLN、PERF、RAD NAV、SEC F-PLN、DATA、FUEL PREDなどのページを開きます。</li><li><b>矢印キー</b>↑↓で行を送り、←→で左右のページを切り替えます。</li><li><b>数字キー</b>+/- は、プラスとマイナスを切り替えます。</li><li><b>文字キー</b>A〜Z、スラッシュ（/）、空白（SP）です。</li><li><b>CLR</b>スクラッチパッドの文字を1つ消します。</li><li><b>光っているキー</b>ガイドつき練習で、次に押すキーです。</li></ol>
+<p>パソコンでは、キーボードでも入力できます（「見本を見る」のときは使えません）。</p>
+<div class="htw"><table class="hkeys"><thead><tr><th scope="col">キーボード</th><th scope="col">MCDUのキー</th></tr></thead><tbody><tr><td>A〜Z、0〜9、/、.</td><td>同じ文字のキー</td></tr><tr><td>- または +</td><td>+/-</td></tr><tr><td>Backspace</td><td>CLR（1文字消す）</td></tr><tr><td>Delete</td><td>スクラッチパッドを全部消す</td></tr><tr><td>↑ ↓ ← →</td><td>矢印キー（MCDUのキーを一度押したあと）</td></tr></tbody></table></div>
+<h3 class="hh" id="h-plan">5 計画書と航法画面</h3><h4>飛行計画書</h4>
+<dl class="htabs"><dt>1 経路</dt><dd>INIT（出発地・目的地、代替空港、便名、コストインデックス、巡航高度）と、F-PLN（滑走路、出発経路、航空路、進入方式、到着経路）で入れる値。</dd><dt>2 離陸</dt><dd>SEC F-PLN、RAD NAV、INIT B（重さと燃料）、PERF（離陸の速度、フラップ、FLEX）で入れる値。</dd><dt>3 到着</dt><dd>新千歳の天気（ATIS）と、PERFの進入ページで入れる値。</dd></dl>
+<p>いまの手順で使う行は<b>黄色</b>になり、正しく入った行には緑の <b>✓</b> がつきます。「見くらべる値」と書かれた行は、自分で入れるのではなく、MCDUに出た値とくらべるためのものです。自力チャレンジでは ✓ は出ません。</p>
+<h4>航法画面と図</h4><ul class="hlist"><li><b>航法画面</b>：入れた経路が線で出ます。「全体」では経路全体、数字（海里）の縮尺では、MCDUの上から2行目の地点が中心になります。F-PLNを↑↓で送ると、地図も一緒に動きます。</li><li><b>重さと燃料</b>：INIT Bで入れる重さと燃料の関係を図で示します。</li><li><b>離陸の図・進入の図</b>：PERFで入れる速度や高度が、滑走路のどこで使われるかを示します。到着前の章では「進入の図」になります。</li><li>図を見てほしい手順では、図の切り替えのボタンに印がつきます。</li></ul>
+<h3 class="hh" id="h-guide">6 離陸から着陸まで</h3>
+<p>関西06Rの滑走路の手前から、新千歳19Lに着陸して誘導路に出るまでを、10の場面に分けて1つずつ進めます。前に開いていた手順を覚えていて、次に開くとそこから始まります。</p>
+<figure class="hshot"><div class="hsw"><img src="img/guide.webp" width="1920" height="1290" alt="「離陸から着陸まで」の画面（場面7「進入」の4番目の手順）の画面写真。番号は下の説明に対応" loading="lazy" decoding="async"><span class="hcn" style="left:2.00%;top:15.29%" aria-hidden="true">1</span><span class="hcn" style="left:2.00%;top:24.01%" aria-hidden="true">2</span><span class="hcn" style="left:2.58%;top:39.76%" aria-hidden="true">3</span><span class="hcn" style="left:2.58%;top:56.52%" aria-hidden="true">4</span><span class="hcn" style="left:2.58%;top:63.49%" aria-hidden="true">5</span><span class="hcn" style="left:2.58%;top:69.54%" aria-hidden="true">6</span><span class="hcn" style="left:33.13%;top:38.69%" aria-hidden="true">7</span><span class="hcn" style="left:33.13%;top:48.25%" aria-hidden="true">8</span><span class="hcn" style="left:80.09%;top:64.60%" aria-hidden="true">9</span><span class="hcn" style="left:85.00%;top:70.39%" aria-hidden="true">10</span><span class="hcn" style="left:33.13%;top:94.19%" aria-hidden="true">11</span><span class="hcn" style="left:78.19%;top:92.01%" aria-hidden="true">12</span></div></figure>
+<ol class="hcl"><li><b>場面</b>0「はじめの状態」から9「着陸後」までの10の場面です。押すと、その場面の最初の手順に移ります。</li><li><b>飛行の断面図</b>飛行機の絵が、いまの場面の位置に出ます。断面図の場所を押しても、その場面に移ります。</li><li><b>いつ・操作</b>「いつ」は操作するタイミング、太字は操作、その下は詳しいやり方です。</li><li><b>理由</b>その操作をする理由や、気をつけることです。</li><li><b>着陸のしかた</b>場面7・8で、「自動着陸」と「手で着陸」を切り替えます。手順が入れかわります。</li><li><b>前の手順・次の手順</b>手順を1つずつ進めます。キーボードの ← → でも動かせます。</li><li><b>FMAと計器の値</b>PFDのいちばん上の表示（FMA）を5つの列で示します。右は速度・高度・推力、場面によってはECAMのメモも出ます。</li><li><b>パネルのタブ</b>5つのパネルを切り替えます。オレンジの点は、この手順で使う部品があるパネルです。</li><li><b>光っている部品</b>この手順で操作する部品です。図の部品を押すと、名前と働きが下に出ます。</li><li><b>目標の札</b>操作したあとの位置（例：→ ON）です。</li><li><b>この手順で使う部品</b>押すと、その部品のあるパネルに切りかわり、説明が出ます。</li><li><b>操縦席の地図</b>いま見ているパネルの位置を示します。押すと、そのパネルに切りかわります。</li></ol>
+<p>左の列の下には、場面の手順の一覧と、その場面のチェックリストがあります。</p>
+<figure class="hshot" style="max-width:420px"><div class="hsw"><img src="img/guide2.webp" width="609" height="1707" alt="手順の一覧とチェックリストの画面写真。番号は下の説明に対応" loading="lazy" decoding="async"><span class="hcn" style="left:5.26%;top:10.93%" aria-hidden="true">1</span><span class="hcn" style="left:5.26%;top:25.28%" aria-hidden="true">2</span><span class="hcn" style="left:5.50%;top:80.34%" aria-hidden="true">3</span><span class="hcn" style="left:5.50%;top:87.33%" aria-hidden="true">4</span></div></figure>
+<ol class="hcl"><li><b>手順の一覧</b>その場面の手順です。押すと、その手順に移ります。</li><li><b>いまの手順</b>黄色の行です。</li><li><b>チェックリスト</b>その場面で読むflyPadのチェックリストです。</li><li><b>チェックリストの項目</b>押すと、確かめる場所が図で光ります。</li></ol>
+<p>ページの下には「チェックリストの読み方」、全部の手順を並べた「全部の手順（一覧表）」、「このガイドについて」があります。一覧表の「印刷する」を押すと、一覧表だけを印刷できます。</p>
+<h3 class="hh" id="h-proc">7 地上の手順書</h3>
+<p>シムの横に開いて、上から順に印をつけながら使う手順書です。「出発の準備」（11の段階）と「シャットダウン」（3の段階）の2つがあります。</p>
+<figure class="hshot"><div class="hsw"><img src="img/proc.webp" width="1920" height="1290" alt="「地上の手順書」の画面（出発の準備）の画面写真。番号は下の説明に対応" loading="lazy" decoding="async"><span class="hcn" style="left:5.01%;top:19.98%" aria-hidden="true">1</span><span class="hcn" style="left:49.41%;top:19.98%" aria-hidden="true">2</span><span class="hcn" style="left:5.01%;top:27.52%" aria-hidden="true">3</span><span class="hcn" style="left:57.26%;top:27.52%" aria-hidden="true">4</span><span class="hcn" style="left:68.82%;top:27.52%" aria-hidden="true">5</span><span class="hcn" style="left:79.29%;top:27.52%" aria-hidden="true">6</span><span class="hcn" style="left:84.29%;top:27.52%" aria-hidden="true">7</span><span class="hcn" style="left:5.01%;top:38.50%" aria-hidden="true">8</span><span class="hcn" style="left:26.33%;top:42.93%" aria-hidden="true">9</span><span class="hcn" style="left:26.33%;top:50.69%" aria-hidden="true">10</span><span class="hcn" style="left:26.65%;top:58.11%" aria-hidden="true">11</span><span class="hcn" style="left:78.58%;top:57.62%" aria-hidden="true">12</span><span class="hcn" style="left:30.50%;top:61.60%" aria-hidden="true">13</span><span class="hcn" style="left:34.36%;top:80.74%" aria-hidden="true">14</span></div></figure>
+<ol class="hcl"><li><b>出発の準備</b>Cold & Dark から、滑走路06Rの手前の停止線まで。右下の数字は、印をつけた数と全体の数です。</li><li><b>シャットダウン</b>着陸後に誘導路に出たところから、Cold & Dark に戻すまで。</li><li><b>進み具合</b>開いている手順書の、印をつけた数と緑の帯です。</li><li><b>次の未チェックへ</b>まだ印のない、いちばん上の項目まで移ります。</li><li><b>画面を消さない</b>タブレットやスマホの画面が、自動で暗くならないようにします。使えないブラウザでは出ません。</li><li><b>印刷</b>2つの手順書を、印のない紙のチェックリスト（2段組み）にして印刷します。</li><li><b>印を全部消す</b>2回押すと、すべての印が消えます（1回目は「もう一度押すと消えます」と出ます）。</li><li><b>段階の一覧</b>押すと、その段階に移ります。右の数字は、印をつけた数です。全部済むと ✓ になります。</li><li><b>段階</b>番号（A1〜A11、B1〜B3）、名前、使う場所です。</li><li><b>メモ</b>段階の前に知っておくことです。</li><li><b>印</b>項目の行のどこを押しても、印がつきます。もう一度押すと消えます。</li><li><b>設定</b>操作したあとの位置や値です。</li><li><b>場所</b>その操作をするパネルです。</li><li><b>札</b>「必要なとき」は、場合によって行う項目、「待つ」は時間を待つ項目（印の四角が点線）です。</li></ol>
+<figure class="hshot" style="max-width:640px"><div class="hsw"><img src="img/proc2.webp" width="1336" height="1062" alt="段階の終わりのflyPadのチェックリストの画面写真。番号は下の説明に対応" loading="lazy" decoding="async"><span class="hcn" style="left:7.50%;top:11.40%" aria-hidden="true">1</span><span class="hcn" style="left:3.25%;top:48.20%" aria-hidden="true">2</span><span class="hcn" style="left:8.42%;top:74.70%" aria-hidden="true">3</span></div></figure>
+<ol class="hcl"><li><b>MCDU教室へのリンク</b>「MCDUの準備」の段階では、各項目から、その操作を練習する章を開けます。</li><li><b>flyPadのチェックリスト</b>黒い枠は、flyPadのChecklistsで読むチェックリストです。答えの欄は、この飛行の値です。</li><li><b>自動で印</b>flyPadのSettingsのRealismで「Autofill Checklist」を入れると、flyPadがスイッチの位置を見て、自動で済みにする項目です。</li></ol>
+<p class="hnote">印は、使っているブラウザに残ります。次の飛行の前に「印を全部消す」を押してください。手順書の最後には、続きのページ（「離陸から着陸まで」や「出発の準備」）へのボタンがあります。</p>
+<h3 class="hh" id="h-mobile">8 スマートフォン・タブレットでの使い方</h3>
+<p>スマホでは、どのページも縦に1列に並びます。タブレット（横幅が700〜1099px）の「MCDUの練習」は、左にMCDU、右に航法画面と計画書の2列になります。</p>
+<div class="hrow"><figure class="hshot"><div class="hsw"><img src="img/mobile1.webp" width="585" height="1266" alt="スマホの「MCDUの練習」の画面写真。番号は下の説明に対応" loading="lazy" decoding="async"><span class="hcn" style="left:2.10%;top:3.80%" aria-hidden="true">1</span><span class="hcn" style="left:2.10%;top:91.10%" aria-hidden="true">2</span></div><figcaption>MCDUの練習</figcaption></figure><figure class="hshot"><div class="hsw"><img src="img/mobile2.webp" width="585" height="1266" alt="スマホの「離陸から着陸まで」の画面写真。番号は下の説明に対応" loading="lazy" decoding="async"><span class="hcn" style="left:2.10%;top:3.30%" aria-hidden="true">1</span><span class="hcn" style="left:2.18%;top:17.23%" aria-hidden="true">2</span><span class="hcn" style="left:59.36%;top:50.91%" aria-hidden="true">3</span></div><figcaption>離陸から着陸まで</figcaption></figure><figure class="hshot"><div class="hsw"><img src="img/mobile3.webp" width="585" height="1266" alt="スマホの「地上の手順書」の画面写真。番号は下の説明に対応" loading="lazy" decoding="async"><span class="hcn" style="left:2.18%;top:3.55%" aria-hidden="true">1</span><span class="hcn" style="left:51.79%;top:3.55%" aria-hidden="true">2</span><span class="hcn" style="left:65.12%;top:3.55%" aria-hidden="true">3</span><span class="hcn" style="left:83.72%;top:3.55%" aria-hidden="true">4</span></div><figcaption>地上の手順書</figcaption></figure></div>
+<h4>MCDUの練習</h4><ol class="hcl"><li><b>上の帯</b>いまの手順の短い説明と、「再生する」「次の章へ」「採点する」などのボタンが、いつも上に出ます。</li><li><b>下のタブ</b>「計画書」「MCDU」「航法画面」を切り替えます。オレンジの点は、次に見るところです。</li></ol>
+<h4>離陸から着陸まで</h4><ol class="hcl"><li><b>上の帯</b>手順の番号と操作、「前へ」「次へ」のボタンが、いつも上に出ます。</li><li><b>パネルのタブ</b>5つのパネルを切り替えます。</li><li><b>パネル全体を見る</b>スマホでは、光っている部品のまわりを拡大して表示します。このボタンでパネル全体と切り替えます（押すと「光っている所を拡大」になります）。</li></ol>
+<h4>地上の手順書</h4><ol class="hcl"><li><b>進み具合</b>開いている手順書の、印をつけた数です。</li><li><b>次へ</b>「次の未チェックへ」と同じです。</li><li><b>画面ON</b>「画面を消さない」と同じです。</li><li><b>消す</b>「印を全部消す」と同じです（2回押す）。スマホでは「印刷」のボタンは出ません。</li></ol>
+<p>段階の一覧は、手順書の上に横に並びます。指で左右になぞると、ほかの段階が出ます。</p>
+<h3 class="hh" id="h-ops">9 操作一覧</h3><div class="htw"><table class="hkeys"><thead><tr><th scope="col">ページ</th><th scope="col">操作</th><th scope="col">はたらき</th></tr></thead><tbody><tr><td>MCDUの練習</td><td>キーボードの文字・数字・/・.</td><td>MCDUの同じキー（見本を見るでは使えない）</td></tr><tr><td>MCDUの練習</td><td>Backspace ・ Delete</td><td>1文字消す ・ スクラッチパッドを全部消す</td></tr><tr><td>MCDUの練習</td><td>- ・ +</td><td>+/-</td></tr><tr><td>MCDUの練習</td><td>↑ ↓ ← →</td><td>MCDUの矢印キー（MCDUのキーを一度押したあと）</td></tr><tr><td>MCDUの練習</td><td>下線のある言葉を押す</td><td>用語の説明を開く</td></tr><tr><td>離陸から着陸まで</td><td>← →</td><td>前の手順・次の手順</td></tr><tr><td>離陸から着陸まで</td><td>図の部品を押す</td><td>部品の名前と働きを出す</td></tr><tr><td>離陸から着陸まで</td><td>チェックリストの項目を押す</td><td>確かめる場所を図で光らせる</td></tr><tr><td>地上の手順書</td><td>項目の行を押す（「次の未チェックへ」で移ったあとは、スペースキーでも）</td><td>印をつける・消す</td></tr></tbody></table></div>
+<p>MCDU教室の章は、アドレスの最後に <b>#c</b> と章の番号をつけると、その章から開けます（例：index.html#c3 は3章「INIT A」）。地上の手順書は <b>#dep</b>（出発の準備）、<b>#arr</b>（シャットダウン）で開けます。</p>
+<h3 class="hh" id="h-note">10 記録と、実機とのちがい</h3><ul class="hlist"><li>終えた章の ✓、自力チャレンジの ✓、「離陸から着陸まで」の開いていた手順、「地上の手順書」の印は、使っているブラウザに残ります。別の端末やブラウザとは共有されません。消すときは、ブラウザの設定で、このサイトのデータを消してください（手順書の印は「印を全部消す」でも消せます）。</li><li>便名、計画書の数値、天気、管制の番号などは、練習用の架空のものです。航法データの日付も練習用です。</li><li>MCDUは、練習に使うページとキーだけが動きます。実機のすべての機能があるわけではありません。</li><li>「離陸から着陸まで」と「地上の手順書」は、FlyByWire A32NX（MSFS 2024用の安定版 v2024.1.0）と、2026年12月の時点のFlyByWireの資料にもとづいています。版によって表示や動きが変わることがあります。</li><li>学習用です。実際の運航や訓練には使えません。エアバス社、FlyByWire、航空会社とは関係のない、個人が作った教材です。</li><li>Chrome、Edge、Safari、Firefoxの最近のバージョンで使えます。</li></ul>
+
+</main>
+<footer class="in">A320neo MCDU教室 ／ <a href="../index.html">アプリを開く</a></footer>
+</body>
+</html>
